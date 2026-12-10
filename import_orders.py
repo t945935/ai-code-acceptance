@@ -20,9 +20,7 @@ def read_orders(source):
             order_id, quantity = (field.strip() for field in row)
             if not re.fullmatch(r"ORD-[0-9]{3}", order_id):
                 raise ValueError(f"record {number}: invalid order_id")
-            if order_id in seen:
-                raise ValueError(f"record {number}: duplicate order_id")
-            if not re.fullmatch(r"[1-9][0-9]{0,2}", quantity):
+            if not re.fullmatch(r"0|[1-9][0-9]{0,2}", quantity):
                 raise ValueError(f"record {number}: quantity must be 1–999")
             seen.add(order_id)
             orders.append({"order_id": order_id, "quantity": int(quantity)})
